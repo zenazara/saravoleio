@@ -1,0 +1,2 @@
+mkdir -p otimizadas
+mogrify -path otimizadas -define jpeg:extent=500kb -strip *.jpg

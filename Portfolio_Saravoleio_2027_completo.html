@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio Artístico | Seu Nome</title>
+  <style>
+    :root {
+      --bg-color: #5c8757;
+      --surface-color: #0f2329;
+      --text-color: #e8f3f1;
+      --muted-color: #d1fff9;
+      --border-color: #1c3d45;
+      --accent-color: #d1fff9;
+      --accent-hover: #36d6c2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Container Principal */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Home / Hero Minimalista */
+    header.hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 0 40px;
+    }
+
+    .svg-showcase {
+      width: 100%;
+      max-width: 400px;
+      margin-bottom: 32px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .svg-showcase:hover {
+      transform: translateY(-4px);
+    }
+
+    .svg-showcase img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--border-color);
+    }
+
+    h1.artist-name {
+      font-size: 1.75rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--text-color);
+    }
+
+    p.artist-tagline {
+      color: var(--muted-color);
+      font-size: 0.95rem;
+      margin-bottom: 40px;
+    }
+
+    /* Botões das Categorias */
+    nav.category-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .nav-btn {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      padding: 12px 24px;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border-radius: 4px;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-hover);
+    }
+
+    .nav-btn.active {
+      background-color: var(--accent-color);
+      color: #051013;
+      border-color: var(--accent-color);
+      font-weight: 600;
+    }
+
+    /* Seções de Galeria */
+    section.gallery-section {
+      display: none;
+      padding: 40px 0 80px;
+      border-top: 1px solid var(--border-color);
+      animation: fadeIn 0.4s ease;
+    }
+
+    section.gallery-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-color);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .thumb-card {
+      cursor: pointer;
+      overflow: hidden;
+      background: var(--surface-color);
+      aspect-ratio: 1 / 1;
+      position: relative;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      transition: border-color 0.3s ease;
+    }
+
+    .thumb-card:hover {
+      border-color: var(--accent-color);
+    }
+
+    .thumb-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease, opacity 0.3s ease;
+      display: block;
+    }
+
+    .thumb-card:hover img {
+      transform: scale(1.04);
+      opacity: 0.92;
+    }
+
+    /* Seção Sobre o Artista */
+    section.about-section {
+      padding: 80px 0;
+      border-top: 1px solid var(--border-color);
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    section.about-section h2 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      color: var(--accent-color);
+    }
+
+    section.about-section p {
+      color: var(--muted-color);
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .social-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 3px;
+      transition: all 0.2s;
+    }
+
+    .social-links a:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      font-size: 0.8rem;
+      color: var(--muted-color);
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Modal / Lightbox Carrossel */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 12, 15, 0.96);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 78vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-caption {
+      color: var(--text-color);
+      margin-top: 16px;
+      font-size: 0.95rem;
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+
+    .lightbox-close, .lightbox-prev, .lightbox-next {
+      position: absolute;
+      background: transparent;
+      border: none;
+      color: var(--text-color);
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 12px;
+      opacity: 0.75;
+      transition: opacity 0.2s, color 0.2s;
+      user-select: none;
+    }
+
+    .lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover {
+      opacity: 1;
+      color: var(--accent-hover);
+    }
+
+    .lightbox-close { top: 16px; right: 24px; font-size: 2.2rem; }
+    .lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    @media (max-width: 600px) {
+      .nav-btn { width: 100%; }
+      .lightbox-prev, .lightbox-next { font-size: 1.5rem; padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- TELA INICIAL (HOME) -->
+    <header class="hero">
+      <div class="svg-showcase">
+        <!-- Salve sua imagem principal como "arte-home.jpg" dentro da pasta "imagens" -->
+        <img src="imagens/arvore.jpg" alt="Arte principal do portfólio">
+      </div>
+
+      <h1 class="artist-name">José Názara</h1>
+      <p class="artist-tagline">Artes Visuais • Ilustração • Design</p>
+
+      <!-- BOTÕES DE NAVEGAÇÃO -->
+      <nav class="category-nav">
+        <button class="nav-btn active" onclick="openCategory('fisica', this)">Mídia Física</button>
+        <button class="nav-btn" onclick="openCategory('digital', this)">Mídia Digital</button>
+        <button class="nav-btn" onclick="openCategory('comercial', this)">Mídia Comercial</button>
+        <button class="nav-btn" onclick="openCategory('camisetas', this)">CAMISETAS</button>
+      </nav>
+    </header>
+
+    <!-- CATEGORIA 1: MÍDIA FÍSICA -->
+    <section id="fisica" class="gallery-section active">
+      <div class="section-header">
+        <h2>Mídia Física</h2>
+      </div>
+      <div class="grid">
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/elefante.jpg" alt="Obra Física 1" data-caption="Título da Obra 1 — Acrílica sobre tela, 2025">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/arvore.jpg" alt="Obra Física 2" data-caption="Título da Obra 2 — Acrílica sobre tela, 2025">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/3meninas.jpg" alt="Obra Física 3" data-caption="Título da Obra 3 — Acrílica sobre tela, 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/oxum.jpg" alt="Obra Física 4" data-caption="Título da Obra 3 — Acrílica sobre tela, 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/sequestro1.jpg" alt="Obra Física 5" data-caption="Título da Obra 3 — Acrílica sobre tela, 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/menina_HDR.png" alt="Obra Física 6" data-caption="Título da Obra 3 — Acrílica sobre tela, 2026">
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIA 2: MÍDIA DIGITAL -->
+    <section id="digital" class="gallery-section">
+      <div class="section-header">
+        <h2>Mídia Digital</h2>
+      </div>
+      <div class="grid">
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/mdigital/festa_praia.jpg" alt="Obra Digital 1" data-caption="Série Abstrata I — Pintura Digital, 2025">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/mdigital/coroa_barco.jpg" alt="Obra Digital 2" data-caption="Pintura Digital, 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/mdigital/porto.jpg" alt="Obra Digital 3" data-caption="Pintura Digital, 2026">
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIA 3: MÍDIA COMERCIAL -->
+    <section id="comercial" class="gallery-section">
+      <div class="section-header">
+        <h2>Mídia Comercial</h2>
+      </div>
+      <div class="grid">
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/comercial/logo7_zgrafia.jpg" alt="Projeto Comercial 1" data-caption="Identidade Visual &amp; Ilustração — Cliente A, 2025">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/comercial/gato_mago.jpg" alt="Projeto Comercial 2" data-caption="Arte para Embalagem — Cliente B, 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/comercial/Logo-nautica.jpg" alt="Projeto Comercial 3" data-caption="Arte para Embalagem — Cliente B, 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/comercial/cordel_tatoo.jpg" alt="Projeto Comercial 4" data-caption="Arte para Embalagem — Cliente B, 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/comercial/capa_calendário_wotm_2022.jpg" alt="Projeto Comercial 5" data-caption="Arte para Embalagem — Cliente B, 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/comercial/gibi.jpg" alt="Projeto Comercial 6" data-caption="Arte para Embalagem — Cliente B, 2026">
+        </div>
+		<div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/comercial/saida-0.jpg" alt="Projeto Comercial 4" data-caption="Arte para Embalagem — Cliente B, 2026">
+        </div>
+		<div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/comercial/saida-1.jpg" alt="Projeto Comercial 4" data-caption="Arte para Embalagem — Cliente B, 2026">
+        </div>
+		<div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/comercial/imagem.jpg" alt="Projeto Comercial 4" data-caption="Arte para Embalagem — Cliente B, 2026">
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIA 4: CAMISETAS -->
+    <section id="camisetas" class="gallery-section">
+      <div class="section-header">
+        <h2>Camisetas</h2>
+      </div>
+      <div class="grid">
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/camisetas/camiseta1.jpg" alt="Camiseta 1" data-caption="Estampa Camiseta 1 — 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/camisetas/camiseta2.jpg" alt="Camiseta 2" data-caption="Estampa Camiseta 2 — 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/camisetas/camiseta3.jpg" alt="Camiseta 3" data-caption="Estampa Camiseta 3 — 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/camisetas/camiseta4.jpg" alt="Camiseta 4" data-caption="Estampa Camiseta 4 — 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/camisetas/camiseta5.jpg" alt="Camiseta 5" data-caption="Estampa Camiseta 5 — 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/camisetas/camiseta6.jpg" alt="Camiseta 6" data-caption="Estampa Camiseta 6 — 2026">
+        </div>
+		<div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/camisetas/camiseta7.jpg" alt="Camiseta 7" data-caption="Estampa Camiseta 4 — 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/camisetas/camiseta8.jpg" alt="Camiseta 8" data-caption="Estampa Camiseta 5 — 2026">
+        </div>
+        <div class="thumb-card" onclick="openLightbox(this)">
+          <img src="imagens/camisetas/camiseta9.jpg" alt="Camiseta 9" data-caption="Estampa Camiseta 6 — 2026">
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE O ARTISTA -->
+    <section class="about-section">
+      <h2>Sobre o Artista</h2>
+      <p>
+        REVIRAR SENTIDOS, NUMA TRAMA NOVA E ORIGINAL, QUE ÀS VEZES ARREBATA, E OUTRAS PERTURBA. DEMOLIR TODA VERSÃO APÁTICA E CONSENSUAL QUE APRISIONE A REALIDADE.
+      </p>
+      <div class="social-links">
+        <a href="https://instagram.com/saravoleio" target="_blank">Instagram</a>
+        <a href="https://behance.net/joscarlosnzara" target="_blank">Behance</a>
+        <a href="mailto:ze.nazara@gmail.com">Contato 1</a>
+		<a href="mailto:zenazara@gmail.com">Contato 2</a>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Seu Nome Artístico. Todos os direitos reservados.
+    </footer>
+  </div>
+
+  <!-- MODAL LIGHTBOX (CARROSSEL) -->
+  <div id="lightbox" class="lightbox" onclick="closeLightboxOnBg(event)">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Fechar">&times;</button>
+    <button class="lightbox-prev" onclick="changeSlide(-1)" aria-label="Anterior">&#10094;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+    <button class="lightbox-next" onclick="changeSlide(1)" aria-label="Próxima">&#10095;</button>
+  </div>
+
+  <script>
+    // Alternar entre categorias
+    function openCategory(categoryId, btnElement) {
+      document.querySelectorAll('.gallery-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById(categoryId);
+      target.classList.add('active');
+      btnElement.classList.add('active');
+
+      target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Lógica do Carrossel / Lightbox
+    let currentImages = [];
+    let currentIndex = 0;
+
+    function openLightbox(cardElement) {
+      const activeSection = cardElement.closest('.gallery-section');
+      currentImages = Array.from(activeSection.querySelectorAll('.thumb-card img'));
+      const clickedImg = cardElement.querySelector('img');
+      currentIndex = currentImages.indexOf(clickedImg);
+
+      updateLightbox();
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightbox() {
+      const img = currentImages[currentIndex];
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-caption').textContent = img.getAttribute('data-caption') || img.alt;
+    }
+
+    function changeSlide(step) {
+      currentIndex = (currentIndex + step + currentImages.length) % currentImages.length;
+      updateLightbox();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeLightboxOnBg(event) {
+      if (event.target.id === 'lightbox') {
+        closeLightbox();
+      }
+    }
+
+    // Navegação pelo teclado (Setas e Esc)
+    document.addEventListener('keydown', function(e) {
+      const lightbox = document.getElementById('lightbox');
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+  </script>
+
+</body>
+</html>
